@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="/manifest.json" />
+<title>WA Cepat Slider</title>
+<style>
+/* --- Body & Container --- */
+body {
+  font-family: Arial, sans-serif;
+  background:#f0f0f0;
+  margin:0;
+  padding:0;
+  display:flex;
+  justify-content:center;
+}
+.container {
+  width:100%;
+  max-width:400px;
+  background:white;
+  padding:20px;
+  margin:20px;
+  border-radius:10px;
+  box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+h1 { color:#25D366; text-align:center; margin-bottom:20px; }
+
+/* --- Input Group --- */
+.input-group {
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.input-group input,
+.input-group textarea {
+  width:100%;
+  padding:12px;
+  font-size:16px;
+  border:1px solid #ccc;
+  border-radius:5px;
+  box-sizing:border-box;
+  resize:none;
+}
+.input-group button {
+  padding:12px;
+  background:#25D366;
+  color:white;
+  border:none;
+  cursor:pointer;
+  font-size:16px;
+  border-radius:5px;
+}
+.input-group button:hover { background:#128C7E; }
+
+/* --- Popup Buttons --- */
+.popup-btn {
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  font-size:16px;
+  border:none;
+  border-radius:5px;
+  background:#eee;
+  cursor:pointer;
+}
+.popup-btn:hover { background:#ddd; }
+
+/* --- Overlay --- */
+.popup-overlay {
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.3);
+  backdrop-filter:blur(2px);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 0.3s;
+  z-index:998;
+}
+
+/* --- Popup Slide --- */
+.popup {
+  position:fixed;
+  bottom:-100%;
+  left:50%;
+  transform:translateX(-50%);
+  width:90%;
+  max-width:350px;
+  background:white;
+  border-radius:10px 10px 0 0;
+  box-shadow:0 0 15px rgba(0,0,0,0.3);
+  max-height:70%;
+  display:flex;
+  flex-direction:column;
+  z-index:999;
+  transition:bottom 0.3s;
+}
+.popup-header {
+  font-weight:bold;
+  padding:10px;
+  background:#25D366;
+  color:white;
+  text-align:center;
+  border-radius:10px 10px 0 0;
+}
+.popup-content {
+  padding:10px;
+  overflow-y:auto;
+  flex-grow:1;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+.popup-content button {
+  width:100%;
+  padding:10px;
+  border:none;
+  border-radius:5px;
+  background:#eee;
+  cursor:pointer;
+}
+.popup-content button:hover { background:#ddd; }
+.popup-close {
+  padding:10px;
+  background:#25D366;
+  color:white;
+  border:none;
+  cursor:pointer;
+  border-radius:0 0 10px 10px;
+}
+.popup-close:hover { background:#128C7E; }
+
+/* --- Add Inputs --- */
+.popup-add {
+  padding:10px;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+.popup-add input {
+  width:100%;
+  padding:8px;
+  font-size:14px;
+  border:1px solid #ccc;
+  border-radius:5px;
+  box-sizing:border-box;
+}
+.popup-add button {
+  padding:10px;
+  background:#25D366;
+  color:white;
+  border:none;
+  cursor:pointer;
+  border-radius:5px;
+}
+.popup-add button:hover { background:#128C7E; }
+
+/* --- Show Classes --- */
+.popup.show { bottom:0; }
+.popup-overlay.show { opacity:1; pointer-events:auto; }
+
+.title-wa {
+  margin: 0 auto;            /* otomatis center */
+  padding: 10px 0;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  display: flex;             /* aktifkan flex */
+  justify-content: center;   /* horizontal tengah */
+  align-items: center;       /* vertical tengah */
+  text-align: center;
+}
+
+.title-wa a {
+  text-decoration: none;
+  color: #ff5722;
+  font-weight: bold;
+  font-size: 26px;
+  font-family: Arial, sans-serif;
+  transition: color 0.3s;
+}
+
+.title-wa a:hover {
+  color: #e64a19;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1 class="title-wa"><a href="index.html">WA CEPAT</a></h1>
+  
+  
+  <div class="input-group">
+    <input type="text" id="nomor" placeholder="Nomor WA (628xxxx)">
+    <textarea id="pesan" placeholder="Pesan" rows="4"></textarea>
+    <button id="kirim">Kirim Pesan</button>
+  </div>
+
+  <button class="popup-btn" id="kontak-btn">📇 Kontak Cepat</button>
+  <button class="popup-btn" id="template-btn">📝 Template Pesan</button>
+</div>
+
+<div class="popup-overlay" id="overlay"></div>
+
+<!-- Popup Kontak -->
+<div class="popup slide-up" id="kontak-popup">
+  <div class="popup-header">Daftar Kontak</div>
+  <div class="popup-content" id="kontak-list"></div>
+  <div class="popup-add">
+    <input type="text" id="new-kontak-nama" placeholder="Nama">
+    <input type="text" id="new-kontak-nomor" placeholder="Nomor (628xx)">
+    <button id="add-kontak">Tambah Kontak</button>
+  </div>
+  <button class="popup-close">Tutup</button>
+</div>
+
+<!-- Popup Template -->
+<div class="popup slide-up" id="template-popup">
+  <div class="popup-header">Template Pesan</div>
+  <div class="popup-content" id="template-list"></div>
+  <div class="popup-add">
+    <input type="text" id="new-template" placeholder="Pesan Baru">
+    <button id="add-template">Tambah Template</button>
+  </div>
+  <button class="popup-close">Tutup</button>
+</div>
+
+<script>
+const btnKirim = document.getElementById('kirim');
+const nomorInput = document.getElementById('nomor');
+const pesanInput = document.getElementById('pesan');
+const overlay = document.getElementById('overlay');
+
+function kirimWA(nomor, pesan){
+  if(nomor && pesan){
+    window.open(`https://wa.me/${encodeURIComponent(nomor)}?text=${encodeURIComponent(pesan)}`,'_blank');
+  } else alert('Isi nomor dan pesan dulu bro!');
+}
+
+btnKirim.addEventListener('click', ()=> kirimWA(nomorInput.value.trim(), pesanInput.value.trim()));
+
+function openPopup(id){ document.getElementById(id).classList.add('show'); overlay.classList.add('show'); }
+function closePopup(id){ document.getElementById(id).classList.remove('show'); overlay.classList.remove('show'); }
+overlay.addEventListener('click', ()=>{ document.querySelectorAll('.popup.show').forEach(p=>p.classList.remove('show')); overlay.classList.remove('show'); });
+document.querySelectorAll('.popup-close').forEach(btn=> btn.addEventListener('click', ()=> closePopup(btn.parentElement.id)));
+document.getElementById('kontak-btn').addEventListener('click', ()=> openPopup('kontak-popup'));
+document.getElementById('template-btn').addEventListener('click', ()=> openPopup('template-popup'));
+
+// ----- Kontak -----
+let kontak = JSON.parse(localStorage.getItem('kontak')) || [
+  {nama:'Budi', nomor:'621234567890'},
+  {nama:'Ani', nomor:'621234567890'}
+];
+const kontakListEl = document.getElementById('kontak-list');
+function renderKontak(){
+  kontakListEl.innerHTML='';
+  kontak.forEach((k,i)=>{
+    const btn = document.createElement('button');
+    btn.textContent=`${k.nama} (${k.nomor})`;
+    btn.addEventListener('click', ()=>{ nomorInput.value=k.nomor; closePopup('kontak-popup'); });
+    btn.addEventListener('contextmenu', e=>{ e.preventDefault(); if(confirm(`Hapus kontak ${k.nama}?`)){ kontak.splice(i,1); localStorage.setItem('kontak',JSON.stringify(kontak)); renderKontak(); }});
+    kontakListEl.appendChild(btn);
+  });
+}
+renderKontak();
+document.getElementById('add-kontak').addEventListener('click', ()=>{
+  const nama=document.getElementById('new-kontak-nama').value.trim();
+  const nomor=document.getElementById('new-kontak-nomor').value.trim();
+  if(nama && nomor){ kontak.push({nama,nomor}); localStorage.setItem('kontak',JSON.stringify(kontak)); renderKontak(); document.getElementById('new-kontak-nama').value=''; document.getElementById('new-kontak-nomor').value=''; }
+  else alert('Isi nama & nomor dulu bro!');
+});
+
+// ----- Template -----
+let templates = JSON.parse(localStorage.getItem('templates')) || ['Halo, apa kabar?','Tolong dibalas ya!'];
+const templateListEl = document.getElementById('template-list');
+function renderTemplate(){
+  templateListEl.innerHTML='';
+  templates.forEach((t,i)=>{
+    const btn=document.createElement('button');
+    btn.textContent=t;
+    btn.addEventListener('click', ()=>{ pesanInput.value=t; closePopup('template-popup'); });
+    btn.addEventListener('contextmenu', e=>{ e.preventDefault(); if(confirm('Hapus template ini?')){ templates.splice(i,1); localStorage.setItem('templates',JSON.stringify(templates)); renderTemplate(); }});
+    templateListEl.appendChild(btn);
+  });
+}
+renderTemplate();
+document.getElementById('add-template').addEventListener('click', ()=>{
+  const t=document.getElementById('new-template').value.trim();
+  if(t){ templates.push(t); localStorage.setItem('templates',JSON.stringify(templates)); renderTemplate(); document.getElementById('new-template').value=''; }
+  else alert('Isi pesan template dulu bro!');
+});
+</script>
+
+</body>
+</html>

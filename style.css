@@ -1,0 +1,131 @@
+body {
+  font-family: Arial, sans-serif;
+  background:#f0f0f0;
+  margin:0;
+  padding:0;
+  display:flex;
+  justify-content:center;
+}
+
+.container {
+  width:100%;
+  max-width:400px;
+  background:white;
+  padding:20px;
+  margin:20px;
+  border-radius:10px;
+  box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h1 { color:#25D366; text-align:center; margin-bottom:20px; }
+
+.input-group {
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.input-group input,
+.input-group textarea {
+  width:100%;
+  padding:12px;
+  font-size:16px;
+  border:1px solid #ccc;
+  border-radius:5px;
+  box-sizing:border-box;
+  resize:none;
+}
+
+.input-group button {
+  padding:12px;
+  background:#25D366;
+  color:white;
+  border:none;
+  cursor:pointer;
+  font-size:16px;
+  border-radius:5px;
+}
+
+.input-group button:hover { background:#128C7E; }
+
+.popup-btn {
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  font-size:16px;
+  border:none;
+  border-radius:5px;
+  background:#eee;
+  cursor:pointer;
+}
+
+.popup-btn:hover { background:#ddd; }
+
+/* Popup style */
+.popup {
+  display:none;
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:90%;
+  max-width:350px;
+  background:white;
+  border-radius:10px;
+  box-shadow:0 0 15px rgba(0,0,0,0.3);
+  z-index:1000;
+  max-height:80%;
+  display:flex;
+  flex-direction:column;
+}
+
+.popup-header {
+  font-weight:bold;
+  padding:10px;
+  background:#25D366;
+  color:white;
+  border-radius:10px 10px 0 0;
+  text-align:center;
+}
+
+.popup-content {
+  padding:10px;
+  overflow-y:auto;
+  flex-grow:1;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+
+.popup-content button {
+  width:100%;
+  padding:10px;
+  border:none;
+  border-radius:5px;
+  background:#eee;
+  cursor:pointer;
+}
+
+.popup-content button:hover { background:#ddd; }
+
+.popup-close {
+  padding:10px;
+  background:#25D366;
+  color:white;
+  border:none;
+  border-radius:0 0 10px 10px;
+  cursor:pointer;
+}
+
+.popup-close:hover { background:#128C7E; }
+
+/* Overlay */
+.popup-overlay {
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.5);
+  z-index:999;
+}
